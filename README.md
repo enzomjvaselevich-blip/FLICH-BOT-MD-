@@ -15,9 +15,10 @@ API web en Node.js + Express con descargadores, sistema de keys, dashboard y pan
 ## Requisitos
 
 - Node.js 18 o superior.
-- `yt-dlp` instalado en el servidor.
+- `yt-dlp` en el servidor. En Linux se descarga solo al instalar: `npm install` ejecuta `scripts/setup-binaries.js` y deja el binario en `bin/yt-dlp`.
+- `ffmpeg` para unir video y convertir a MP3. Viene incluido con el paquete `ffmpeg-static`.
 
-Instalar `yt-dlp`:
+En Windows o Mac, instala `yt-dlp` a mano:
 
 ```bash
 pip install -U yt-dlp
@@ -45,7 +46,12 @@ Abre `http://localhost:3000`.
 | `ADMIN_PASS` | Clave del panel admin |
 | `MASTER_KEY` | Key maestra del panel y de `/generar-key` |
 | `TRUST_PROXY` | `1` si estás detrás de un proxy (Render, Railway) |
-| `YTDLP_PATH` | Ruta del ejecutable de yt-dlp |
+| `YTDLP_PATH` | Ruta del ejecutable de yt-dlp (vacío usa `bin/yt-dlp` o el del sistema) |
+| `YTDLP_EXTRA_ARGS` | Argumentos extra para yt-dlp, por ejemplo `--extractor-args youtube:player_client=android` |
+| `YTDLP_COOKIES_FILE` | Ruta de un `cookies.txt` para YouTube |
+| `YTDLP_COOKIES` | Contenido del `cookies.txt` en una sola variable |
+| `FFMPEG_PATH` | Ruta de ffmpeg si no usas `ffmpeg-static` |
+| `DATA_DIR` | Carpeta de `db.json` (útil con un disco montado) |
 | `MAX_FILE_MB` | Tamaño máximo por archivo |
 | `FILE_TTL_MINUTES` | Minutos que vive un archivo en el servidor |
 | `FREE_DAILY_LIMIT` | Límite diario de las keys free |
@@ -95,11 +101,20 @@ Entra a `/admin` y usa `ADMIN_USER`, `ADMIN_PASS` y `MASTER_KEY`. Desde ahí pue
 
 ### Render
 
-1. Crea un Web Service desde el repositorio.
-2. Build command: `npm install`.
-3. Start command: `npm start`.
-4. Agrega las variables de entorno y `TRUST_PROXY=1`.
-5. Añade `yt-dlp` con un Build Command de `npm install && pip install -U yt-dlp`.
+El repositorio ya trae `render.yaml`, así que Render arma el servicio solo.
+
+1. En Render elige **New → Blueprint** y apunta al repositorio. Si prefieres **New → Web Service**, usa estos datos.
+2. Runtime: `Node`. Branch: `main`.
+3. Build command: `npm install`. El `postinstall` descarga `yt-dlp` y `ffmpeg-static`.
+4. Start command: `npm start`.
+5. Health check path: `/health`.
+6. Variables: `ADMIN_PASS`, `MASTER_KEY`, `BASE_URL` (la URL `.onrender.com` que te da Render). `TRUST_PROXY=1` se activa solo en Render.
+
+Cosas a tener en cuenta en Render:
+
+- El disco es temporal. Las keys de `data/db.json` y los archivos de `downloads/` se pierden en cada deploy o reinicio. Si necesitas conservarlas, monta un disco y apunta `DATA_DIR` a su ruta.
+- El plan free tiene 512 MB de RAM y se apaga sin tráfico. La primera petición después de un rato tarda unos segundos.
+- YouTube a veces pide inicio de sesión en IPs de datacenter. Si pasa, exporta tus cookies con una extensión del navegador y pégalas en `YTDLP_COOKIES`.
 
 ### Railway
 
@@ -124,7 +139,7 @@ Puedes mantenerlo vivo con `pm2 start index.js --name mi-api`.
 - `data/db.json`: keys, visitas, métricas, bloqueos y registros.
 - `downloads/`: archivos temporales. Se borran solos después de `FILE_TTL_MINUTES`.
 
-Las dos carpetas están en `.gitignore`.
+Las dos carpetas están en `.gitignore`, igual que `bin/`.
 
 ## Aviso
 

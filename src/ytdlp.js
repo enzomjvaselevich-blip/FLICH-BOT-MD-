@@ -1,5 +1,22 @@
+const fs = require("fs");
+const path = require("path");
 const { spawn } = require("child_process");
 const cfg = require("./config");
+
+function binary() {
+  if (cfg.ytdlpPath) return cfg.ytdlpPath;
+  const local = path.join(cfg.root, "bin", process.platform === "win32" ? "yt-dlp.exe" : "yt-dlp");
+  if (fs.existsSync(local)) return local;
+  return "yt-dlp";
+}
+
+function commonArgs() {
+  const args = [];
+  if (cfg.cookiesFile && fs.existsSync(cfg.cookiesFile)) args.push("--cookies", cfg.cookiesFile);
+  if (cfg.ffmpegPath) args.push("--ffmpeg-location", cfg.ffmpegPath);
+  if (cfg.ytdlpArgs) args.push.apply(args, cfg.ytdlpArgs.split(/\s+/).filter(Boolean));
+  return args;
+}
 
 function clean(text) {
   return String(text || "")
@@ -15,7 +32,7 @@ function run(args, timeoutMs) {
   return new Promise(function (resolve, reject) {
     let child;
     try {
-      child = spawn(cfg.ytdlpPath, args, { windowsHide: true });
+      child = spawn(binary(), commonArgs().concat(args), { windowsHide: true });
     } catch (error) {
       return reject(new Error("No se pudo iniciar yt-dlp. Revisa YTDLP_PATH"));
     }
@@ -64,7 +81,7 @@ function available() {
   return new Promise(function (resolve) {
     let child;
     try {
-      child = spawn(cfg.ytdlpPath, ["--version"], { windowsHide: true });
+      child = spawn(binary(), ["--version"], { windowsHide: true });
     } catch (error) {
       return resolve(false);
     }
@@ -77,4 +94,4 @@ function available() {
   });
 }
 
-module.exports = { run, info, available };
+module.exports = { run, info, available, binary };

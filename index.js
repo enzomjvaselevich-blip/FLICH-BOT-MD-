@@ -68,9 +68,24 @@ function cleanup() {
   if (removed > 0) store.log({ note: "limpieza: " + removed + " archivo(s) borrado(s)" });
 }
 
+function cookies() {
+  if (cfg.cookiesFile || !process.env.YTDLP_COOKIES) return;
+  const target = path.join(cfg.dataDir, "cookies.txt");
+  try {
+    fs.writeFileSync(target, process.env.YTDLP_COOKIES, "utf8");
+    cfg.cookiesFile = target;
+  } catch (error) {
+    return;
+  }
+}
+
 fs.mkdirSync(cfg.downloadDir, { recursive: true });
 fs.mkdirSync(cfg.dataDir, { recursive: true });
+cookies();
 keys.ensureMaster();
+require("./scripts/setup-binaries").ensure().then(function (listo) {
+  if (listo) console.log("yt-dlp listo para usar");
+});
 setInterval(cleanup, 5 * 60000).unref();
 
 process.on("unhandledRejection", function (reason) {
