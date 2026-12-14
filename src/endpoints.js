@@ -103,6 +103,24 @@ async function media(raw, name, kind) {
   return baseResult(data, file);
 }
 
+async function details(raw) {
+  const url = checkUrl(raw);
+  const data = await ytdlp.info(url, 45000);
+  if (data._type === "playlist" && Array.isArray(data.entries) && data.entries.length > 1) {
+    throw new Error("El enlace tiene varios videos. Usa el enlace de un solo video");
+  }
+  const date = String(data.upload_date || "");
+  return {
+    titulo: String(data.title || data.description || "sin título").slice(0, 140),
+    autor: String(data.uploader || data.channel || data.creator || "desconocido").slice(0, 80),
+    duracion: duration(data.duration),
+    miniatura: data.thumbnail || "",
+    vistas: data.view_count || 0,
+    publicado: date.length === 8 ? date.slice(0, 4) + "-" + date.slice(4, 6) + "-" + date.slice(6, 8) : "",
+    enlace: data.webpage_url || url
+  };
+}
+
 async function search(query) {
   const text = String(query || "").trim();
   if (!text) throw new Error("Falta el parámetro q con lo que quieres buscar");
@@ -126,6 +144,7 @@ async function search(query) {
 module.exports = {
   checkUrl,
   download,
+  details,
   search,
   tiktok: function (url) { return media(url, "tiktok", "video"); },
   instagram: function (url) { return media(url, "instagram", "video"); },

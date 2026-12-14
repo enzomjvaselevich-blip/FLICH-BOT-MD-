@@ -29,6 +29,44 @@
       <p class="lead">Todas las rutas, parámetros y ejemplos. La base de la API es la dirección donde está publicado este sitio.</p>
     </section>
 
+    <section class="block" id="probador">
+      <h2>⚡ Probador rápido</h2>
+      <p>Elige una ruta, pega el enlace y mira el JSON al instante. La ficha rápida no descarga el archivo, así que responde en segundos.</p>
+      <div class="panel">
+        <form id="tester-form" autocomplete="off">
+          <div class="field">
+            <label for="tester-route">Ruta</label>
+            <select id="tester-route">
+              <option value="info" data-param="url">⚡ Ficha rápida, sin descargar (/api/info)</option>
+              <option value="ytmp3" data-param="url">🎵 YouTube audio MP3 (/api/ytmp3)</option>
+              <option value="ytmp4" data-param="url">🎬 YouTube video MP4 (/api/ytmp4)</option>
+              <option value="tiktok" data-param="url">📱 TikTok (/api/tiktok)</option>
+              <option value="instagram" data-param="url">📸 Instagram (/api/instagram)</option>
+              <option value="pinterest" data-param="url">📌 Pinterest (/api/pinterest)</option>
+              <option value="facebook" data-param="url">👥 Facebook (/api/facebook)</option>
+              <option value="youtube-audio" data-param="url">🎧 YouTube audio (/api/youtube-audio)</option>
+              <option value="youtube-video" data-param="url">🎥 YouTube video (/api/youtube-video)</option>
+              <option value="ytsearch" data-param="q">🔎 Buscar en YouTube (/api/ytsearch)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tester-input">Enlace o búsqueda</label>
+            <input id="tester-input" placeholder="Pega el enlace del video o de la música" maxlength="500">
+          </div>
+          <div class="field">
+            <label for="tester-key">Key (opcional)</label>
+            <input id="tester-key" placeholder="MIAPI-XXXX-XXXX-XXXX-XXXX" maxlength="40">
+          </div>
+          <div class="row">
+            <button class="btn primary" type="submit">Probar</button>
+            <button class="btn ghost small" id="tester-copy" type="button">📋 Copiar JSON</button>
+            <span class="badge off" id="tester-time">sin probar</span>
+          </div>
+        </form>
+        <div class="result" id="tester-result"></div>
+      </div>
+    </section>
+
     <section class="block">
       <h2>Formato de respuesta</h2>
       <div class="grid">
@@ -88,6 +126,12 @@
     <section class="block">
       <h2>Descargadores</h2>
       <div class="grid">
+        <article class="card">
+          <h3>⚡ Ficha rápida</h3>
+          <p><code>/api/info?url=ENLACE</code></p>
+          <p>Solo los datos del video: título, autor, duración, miniatura y vistas. No descarga nada, por eso es la ruta más rápida.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/info?url=" type="button">Copiar ruta</button><a class="btn ghost small" href="#probador">Probar</a></div>
+        </article>
         <article class="card">
           <h3>🎵 TikTok</h3>
           <p><code>/api/tiktok?url=ENLACE</code></p>
@@ -211,5 +255,6 @@ if (datos.status) {
 
   <div class="toasts" id="toasts"></div>
   <script src="/js/app.js"></script>
+  <script src="/js/docs.js"></script>
 </body>
 </html>

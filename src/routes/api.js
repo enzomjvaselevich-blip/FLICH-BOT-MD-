@@ -59,8 +59,9 @@ router.get("/", function (req, res) {
     creator: cfg.creator,
     resultado: {
       nombre: "API de descargas",
-      version: "1.0.0",
+      version: "1.1.0",
       rutas: [
+        "/api/info?url=",
         "/api/tiktok?url=",
         "/api/instagram?url=",
         "/api/pinterest?url=",
@@ -106,6 +107,7 @@ router.get("/visitas", function (req, res) {
   ok(res, started, { visitas: store.addVisit() });
 });
 
+router.get("/info", handler(function (req) { return ep.details(req.query.url); }));
 router.get("/tiktok", handler(function (req) { return ep.tiktok(req.query.url); }));
 router.get("/instagram", handler(function (req) { return ep.instagram(req.query.url); }));
 router.get("/pinterest", handler(function (req) { return ep.pinterest(req.query.url); }));
