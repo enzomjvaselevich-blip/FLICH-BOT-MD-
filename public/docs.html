@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación · Mi API</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="logo">⚡</span> Mi API</a>
+      <nav class="links">
+        <a href="/">Inicio</a>
+        <a href="/docs">Documentación</a>
+        <a href="/planes">Planes</a>
+        <a href="/status">Estado</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contacto">Contacto</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">📘 Guía completa</span>
+      <h1>Documentación</h1>
+      <p class="lead">Todas las rutas, parámetros y ejemplos. La base de la API es la dirección donde está publicado este sitio.</p>
+    </section>
+
+    <section class="block">
+      <h2>Formato de respuesta</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>✅ Correcto</h3>
+          <div class="result show">{
+  "status": true,
+  "creator": "Mi API",
+  "resultado": {},
+  "tiempo": "1200ms"
+}</div>
+        </div>
+        <div class="panel">
+          <h3>❌ Error</h3>
+          <div class="result show">{
+  "status": false,
+  "creator": "Mi API",
+  "mensaje": "El enlace no es válido"
+}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Keys</h2>
+      <div class="panel">
+        <p>Formato: <code class="inline">MIAPI-XXXX-XXXX-XXXX-XXXX</code>. Se envían con <code class="inline">?key=</code> o con el encabezado <code class="inline">X-API-Key</code>.</p>
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>Límite diario</th><th>Caducidad</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="badge free">free</span></td><td>50</td><td>según la key</td></tr>
+            <tr><td><span class="badge premium">premium</span></td><td>500</td><td>según la key</td></tr>
+            <tr><td><span class="badge admin">admin</span></td><td>sin límite</td><td>nunca</td></tr>
+          </tbody>
+        </table>
+        <div class="row">
+          <code>/verificar-key?key=MIAPI-XXXX-XXXX-XXXX-XXXX</code>
+          <button class="btn ghost small" data-copy="/verificar-key?key=" type="button">Copiar</button>
+        </div>
+        <div class="row">
+          <code>/generar-key?master=TU_KEY_MAESTRA&amp;tipo=free&amp;dias=30</code>
+          <button class="btn ghost small" data-copy="/generar-key?master=TU_KEY_MAESTRA&tipo=free&dias=30" type="button">Copiar</button>
+        </div>
+        <form id="verify-form" autocomplete="off">
+          <div class="field">
+            <label for="verify-input">Probar una key</label>
+            <input id="verify-input" placeholder="MIAPI-XXXX-XXXX-XXXX-XXXX" maxlength="40">
+          </div>
+          <button class="btn primary" type="submit">Verificar key</button>
+        </form>
+        <div class="result" id="verify-result"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Descargadores</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>🎵 TikTok</h3>
+          <p><code>/api/tiktok?url=ENLACE</code></p>
+          <p>Devuelve título, autor, miniatura y el archivo.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/tiktok?url=" type="button">Copiar ruta</button><a class="btn ghost small" href="/api/tiktok?url=https://www.tiktok.com/@tiktok/video/7106594312292453675" target="_blank" rel="noopener">Probar</a></div>
+        </article>
+        <article class="card">
+          <h3>📸 Instagram</h3>
+          <p><code>/api/instagram?url=ENLACE</code></p>
+          <p>Reels y publicaciones públicas.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/instagram?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>📌 Pinterest</h3>
+          <p><code>/api/pinterest?url=ENLACE</code></p>
+          <p>Videos y fotos de un pin.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/pinterest?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>👥 Facebook</h3>
+          <p><code>/api/facebook?url=ENLACE</code></p>
+          <p>Videos públicos y fb.watch.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/facebook?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>🎬 YouTube video</h3>
+          <p><code>/api/youtube-video?url=ENLACE</code></p>
+          <p>MP4 con la mejor calidad disponible.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/youtube-video?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>🎧 YouTube audio</h3>
+          <p><code>/api/youtube-audio?url=ENLACE</code></p>
+          <p>Audio en MP3 de 320 kbps.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/youtube-audio?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>💽 YTMP3</h3>
+          <p><code>/api/ytmp3?url=ENLACE</code></p>
+          <p>Igual que YouTube audio.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/ytmp3?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>📼 YTMP4</h3>
+          <p><code>/api/ytmp4?url=ENLACE</code></p>
+          <p>Igual que YouTube video.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/ytmp4?url=" type="button">Copiar ruta</button></div>
+        </article>
+        <article class="card">
+          <h3>🔎 YTSEARCH</h3>
+          <p><code>/api/ytsearch?q=TEXTO</code></p>
+          <p>10 resultados con título, autor y enlace.</p>
+          <div class="row"><button class="btn ghost small" data-copy="/api/ytsearch?q=" type="button">Copiar ruta</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Ejemplo con JavaScript</h2>
+      <div class="panel">
+        <div class="result show">const respuesta = await fetch("/api/ytmp3?url=" + encodeURIComponent(enlace) + "&amp;key=" + key);
+const datos = await respuesta.json();
+if (datos.status) {
+  console.log(datos.resultado.archivo);
+} else {
+  console.log(datos.mensaje);
+}</div>
+        <div class="row"><button class="btn ghost small" data-copy="fetch('/api/ytmp3?url=ENLACE&key=TU_KEY').then(r => r.json()).then(console.log)" type="button">Copiar ejemplo</button></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Sistema y estado</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>🩺 Estado</h3>
+          <p><code>/api/status</code> y la página <a href="/status">/status</a>.</p>
+          <p>Muestra memoria, tiempo activo, descargas y errores.</p>
+        </article>
+        <article class="card">
+          <h3>👀 Visitas</h3>
+          <p><code>/api/visitas</code></p>
+          <p>Cuenta una visita y devuelve el total.</p>
+        </article>
+        <article class="card">
+          <h3>📄 Índice</h3>
+          <p><code>/api</code></p>
+          <p>Lista todas las rutas disponibles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>🛡️ Vulnerabilidades y ataques</h2>
+      <div class="panel">
+        <p>La API aplica varias capas de defensa. Cada capa se explica aquí.</p>
+        <table>
+          <thead>
+            <tr><th>Ataque</th><th>Defensa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SQL Injection</td><td>Detección de patrones en la URL y el cuerpo. Los datos se guardan en JSON, sin SQL.</td></tr>
+            <tr><td>XSS</td><td>Escapado en el cliente con textContent y cabecera Content-Security-Policy.</td></tr>
+            <tr><td>CSRF</td><td>Cookie SameSite=Strict y token CSRF en cada acción del panel.</td></tr>
+            <tr><td>DDoS y fuerza bruta</td><td>Límite por IP y por key, máximo de 6 descargas a la vez y bloqueo automático tras 25 abusos.</td></tr>
+            <tr><td>Bots</td><td>Detección por User-Agent en rutas sensibles.</td></tr>
+            <tr><td>Path traversal</td><td>Los archivos se sirven solo desde la carpeta downloads con nombre aleatorio.</td></tr>
+            <tr><td>Clickjacking</td><td>Cabecera frame-ancestors none.</td></tr>
+            <tr><td>Fuga de datos</td><td>Sesiones en memoria, cookie HttpOnly, sin datos sensibles en el navegador.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>⚡ Mi API · <a href="/planes">Planes</a> · <a href="/dashboard">Dashboard</a> · <a href="/contacto">Contacto</a></p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
