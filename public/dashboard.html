@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Mi API</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="logo">⚡</span> Mi API</a>
+      <nav class="links">
+        <a href="/">Inicio</a>
+        <a href="/docs">Documentación</a>
+        <a href="/planes">Planes</a>
+        <a href="/status">Estado</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contacto">Contacto</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">📊 Tu panel</span>
+      <h1>Dashboard</h1>
+      <p class="lead">Entra con tu key para ver tu consumo y probar las rutas en vivo.</p>
+    </section>
+
+    <section class="block">
+      <div class="panel" id="dash-login">
+        <h2>Entrar con tu key</h2>
+        <form id="dash-login-form" autocomplete="off">
+          <div class="field">
+            <label for="dash-key">Key de acceso</label>
+            <input id="dash-key" placeholder="MIAPI-XXXX-XXXX-XXXX-XXXX" maxlength="40" required>
+          </div>
+          <button class="btn primary" type="submit">🔓 Entrar</button>
+        </form>
+        <p class="hidden" id="dash-error"></p>
+      </div>
+
+      <div id="dash-panel" class="hidden">
+        <div class="row">
+          <h2>Tu key</h2>
+          <div class="actions">
+            <button class="btn ghost small" id="dash-logout" type="button">Cerrar sesión</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <tbody id="dash-info"></tbody>
+          </table>
+        </div>
+
+        <section class="block">
+          <h2>🧪 Probar una ruta</h2>
+          <div class="panel">
+            <form id="test-form" autocomplete="off">
+              <div class="field">
+                <label for="test-route">Ruta</label>
+                <select id="test-route">
+                  <option value="ytsearch">🔎 /api/ytsearch</option>
+                  <option value="ytmp3">🎵 /api/ytmp3</option>
+                  <option value="ytmp4">🎬 /api/ytmp4</option>
+                  <option value="tiktok">📱 /api/tiktok</option>
+                  <option value="instagram">📸 /api/instagram</option>
+                  <option value="pinterest">📌 /api/pinterest</option>
+                  <option value="facebook">👥 /api/facebook</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="test-value">Enlace o búsqueda</label>
+                <input id="test-value" placeholder="https://... o el nombre de una canción">
+              </div>
+              <button class="btn primary" type="submit">▶️ Ejecutar</button>
+            </form>
+            <div class="result" id="test-box"><div id="test-result"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>⚡ Mi API · <a href="/docs">Documentación</a> · <a href="/planes">Planes</a></p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
