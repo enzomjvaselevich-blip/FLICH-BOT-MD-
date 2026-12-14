@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi API · Descargadores, keys y dashboard</title>
+  <meta name="description" content="API web con descargadores de TikTok, Instagram, YouTube, Facebook y Pinterest. Keys, dashboard y panel admin.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="logo">⚡</span> Mi API</a>
+      <nav class="links">
+        <a href="/">Inicio</a>
+        <a href="/docs">Documentación</a>
+        <a href="/planes">Planes</a>
+        <a href="/status">Estado</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contacto">Contacto</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">🚀 API gratuita · respuestas en JSON</span>
+      <h1>Descarga videos y música con una sola llamada</h1>
+      <p class="lead">TikTok, Instagram, YouTube, Facebook y Pinterest en un mismo lugar. Crea tu key, mira tu consumo en el dashboard y controla todo desde el panel de admin.</p>
+      <div class="actions">
+        <a class="btn primary" href="/docs">📘 Ver documentación</a>
+        <a class="btn ghost" href="/dashboard">📊 Abrir dashboard</a>
+      </div>
+
+      <form class="search" id="search-form" autocomplete="off">
+        <input id="search-input" type="search" placeholder="🔍 Busca un video de YouTube y escúchalo en MP3..." maxlength="120">
+        <button class="btn primary" type="submit">Buscar</button>
+      </form>
+      <div class="result" id="search-results"></div>
+
+      <div class="stats">
+        <div class="stat"><b id="status-dot">🟡 Revisando</b><span>estado del servidor</span></div>
+        <div class="stat"><b id="stat-descargas">0</b><span>descargas hechas</span></div>
+        <div class="stat"><b id="stat-solicitudes">0</b><span>solicitudes</span></div>
+        <div class="stat"><b id="stat-keys">0</b><span>keys activas</span></div>
+        <div class="stat"><b id="visits">0</b><span>visitas</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2>Descargadores listos</h2>
+          <p>Todos devuelven el mismo formato de respuesta. Toca una ruta para copiarla.</p>
+        </div>
+        <a class="btn ghost small" href="/docs">Ver todos los detalles</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>🎵 TikTok</h3>
+          <p>Video sin marca de agua.</p>
+          <div class="row"><code>/api/tiktok?url=</code><button class="btn ghost small" data-copy="/api/tiktok?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>📸 Instagram</h3>
+          <p>Reels, publicaciones y videos.</p>
+          <div class="row"><code>/api/instagram?url=</code><button class="btn ghost small" data-copy="/api/instagram?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>📌 Pinterest</h3>
+          <p>Videos e imágenes del tablero.</p>
+          <div class="row"><code>/api/pinterest?url=</code><button class="btn ghost small" data-copy="/api/pinterest?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>👥 Facebook</h3>
+          <p>Videos públicos de Facebook.</p>
+          <div class="row"><code>/api/facebook?url=</code><button class="btn ghost small" data-copy="/api/facebook?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>🎬 YouTube video</h3>
+          <p>Tu video en MP4.</p>
+          <div class="row"><code>/api/youtube-video?url=</code><button class="btn ghost small" data-copy="/api/youtube-video?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>🎧 YouTube audio</h3>
+          <p>Solo el audio del video.</p>
+          <div class="row"><code>/api/youtube-audio?url=</code><button class="btn ghost small" data-copy="/api/youtube-audio?url=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>🔎 Búsqueda</h3>
+          <p>10 resultados de YouTube.</p>
+          <div class="row"><code>/api/ytsearch?q=</code><button class="btn ghost small" data-copy="/api/ytsearch?q=" type="button">Copiar</button></div>
+        </article>
+        <article class="card">
+          <h3>💽 MP3 y MP4</h3>
+          <p>Descarga directa en un clic.</p>
+          <div class="row"><code>/api/ytmp3?url=</code><button class="btn ghost small" data-copy="/api/ytmp3?url=" type="button">Copiar</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>¿Cómo funciona?</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>1️⃣ Pide tu key</h3>
+          <p>Entra al dashboard o pide una key por contacto. Sin key también puedes probar con menos límite.</p>
+        </article>
+        <article class="card">
+          <h3>2️⃣ Llama a la ruta</h3>
+          <p>Manda el enlace del video. Recibes el archivo listo para descargar y sus datos.</p>
+        </article>
+        <article class="card">
+          <h3>3️⃣ Revisa tu consumo</h3>
+          <p>El dashboard muestra tus usos de hoy, tu tipo de key y su fecha de caducidad.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="panel">
+        <h2>Respuesta estándar</h2>
+        <p>Así se ve una respuesta correcta. Los errores usan el mismo formato con <code class="inline">status: false</code>.</p>
+        <div class="result show">{
+  "status": true,
+  "creator": "Mi API",
+  "resultado": {
+    "titulo": "Video de ejemplo",
+    "archivo": "/files/abc123.mp4",
+    "tamano": "4.2 MB"
+  },
+  "tiempo": "1830ms"
+}</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>⚡ Mi API · Hecho con Node.js y Express · <a href="/docs">Documentación</a> · <a href="/status">Estado</a> · <a href="/admin">Admin</a></p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
