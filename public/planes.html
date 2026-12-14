@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes · Mi API</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="logo">⚡</span> Mi API</a>
+      <nav class="links">
+        <a href="/">Inicio</a>
+        <a href="/docs">Documentación</a>
+        <a href="/planes">Planes</a>
+        <a href="/status">Estado</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contacto">Contacto</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">💎 Precios simples</span>
+      <h1>Planes</h1>
+      <p class="lead">Empieza gratis. Sube a premium cuando necesites más descargas por día.</p>
+    </section>
+
+    <section class="block">
+      <div class="grid">
+        <article class="card">
+          <h3>🆓 Free</h3>
+          <p><code class="inline">MIAPI-... free</code></p>
+          <h2>$0</h2>
+          <p>50 descargas por día. Todas las rutas. Soporte por contacto.</p>
+          <a class="btn ghost" href="/contacto">Pedir key</a>
+        </article>
+        <article class="card">
+          <h3>💎 Premium</h3>
+          <p><code class="inline">MIAPI-... premium</code></p>
+          <h2>$5 / mes</h2>
+          <p>500 descargas por día. Prioridad en la cola. Sin marca ni espera.</p>
+          <a class="btn primary" href="/contacto">Pedir premium</a>
+        </article>
+        <article class="card">
+          <h3>👑 Admin</h3>
+          <p><code class="inline">MIAPI-... admin</code></p>
+          <h2>Solo dueño</h2>
+          <p>Sin límite diario y sin caducidad. Acceso al panel completo.</p>
+          <a class="btn ghost" href="/admin">Abrir panel</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Preguntas frecuentes</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>¿Puedo usar la API sin key?</h3>
+          <p>Sí. El límite es más bajo y se cuenta por IP.</p>
+        </article>
+        <article class="card">
+          <h3>¿Cuánto dura el archivo?</h3>
+          <p>30 minutos. Luego el servidor lo borra solo para ahorrar espacio.</p>
+        </article>
+        <article class="card">
+          <h3>¿Cómo pago?</h3>
+          <p>Escribe por la página de contacto y te paso los datos de pago.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>⚡ Mi API · <a href="/docs">Documentación</a> · <a href="/contacto">Contacto</a></p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
